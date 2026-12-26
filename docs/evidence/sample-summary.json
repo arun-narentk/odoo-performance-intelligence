@@ -1,0 +1,296 @@
+{
+  "families": [
+    {
+      "average_time": 0.00013746534075055803,
+      "count": 112,
+      "counts_by_run": {
+        "2": 1,
+        "3": 1,
+        "4": 100,
+        "5": 10
+      },
+      "distinct_values": 100,
+      "examples": [
+        "SELECT \"res_partner\".\"id\", \"res_partner\".\"name\", \"res_partner\".\"complete_name\", \"res_partner\".\"parent_id\", \"res_partner\".\"ref\", \"res_partner\".\"lang\", \"res_partner\".\"tz\", \"res_partner\".\"user_id\", \"res_partner\".\"vat\", \"res_partner\".\"additional_identifiers\", \"res_partner\".\"website\", \"res_partner\".\"comment\", \"res_partner\".\"active\", \"res_partner\".\"employee\", \"res_partner\".\"function\", \"res_partner\".\"type\", \"res_partner\".\"street\", \"res_partner\".\"street2\", \"res_partner\".\"zip\", \"res_partner\".\"city\", \"res_partner\".\"state_id\", \"res_partner\".\"country_id\", \"res_partner\".\"partner_latitude\", \"res_partner\".\"partner_longitude\", \"res_partner\".\"email\", \"res_partner\".\"phone\", \"res_partner\".\"is_company\", \"res_partner\".\"industry_id\", \"res_partner\".\"company_id\", \"res_partner\".\"color\", \"res_partner\".\"partner_share\", \"res_partner\".\"commercial_partner_id\", \"res_partner\".\"commercial_company_name\", \"res_partner\".\"create_uid\", \"res_partner\".\"create_date\", \"res_partner\".\"write_uid\", \"res_partner\".\"write_date\" FROM \"res_partner\" WHERE \"res_partner\".\"id\" IN %s"
+      ],
+      "fingerprint": "effc3384798666fe6e4232c7596e3614f5c88f13730f482b1f88b24062987d58",
+      "max_time": 0.0005419254302978516,
+      "min_time": 0.00010800361633300781,
+      "sources": [
+        {
+          "count": 2,
+          "function": "batch_read",
+          "line": 27,
+          "path": "<string>"
+        },
+        {
+          "count": 110,
+          "function": "browse_one_by_one",
+          "line": 23,
+          "path": "<string>"
+        }
+      ],
+      "sql": "select \"res_partner\".\"id\", \"res_partner\".\"name\", \"res_partner\".\"complete_name\", \"res_partner\".\"parent_id\", \"res_partner\".\"ref\", \"res_partner\".\"lang\", \"res_partner\".\"tz\", \"res_partner\".\"user_id\", \"res_partner\".\"vat\", \"res_partner\".\"additional_identifiers\", \"res_partner\".\"website\", \"res_partner\".\"comment\", \"res_partner\".\"active\", \"res_partner\".\"employee\", \"res_partner\".\"function\", \"res_partner\".\"type\", \"res_partner\".\"street\", \"res_partner\".\"street2\", \"res_partner\".\"zip\", \"res_partner\".\"city\", \"res_partner\".\"state_id\", \"res_partner\".\"country_id\", \"res_partner\".\"partner_latitude\", \"res_partner\".\"partner_longitude\", \"res_partner\".\"email\", \"res_partner\".\"phone\", \"res_partner\".\"is_company\", \"res_partner\".\"industry_id\", \"res_partner\".\"company_id\", \"res_partner\".\"color\", \"res_partner\".\"partner_share\", \"res_partner\".\"commercial_partner_id\", \"res_partner\".\"commercial_company_name\", \"res_partner\".\"create_uid\", \"res_partner\".\"create_date\", \"res_partner\".\"write_uid\", \"res_partner\".\"write_date\" from \"res_partner\" where \"res_partner\".\"id\" in (?+)",
+      "time_share": 0.3674791011056924,
+      "timed_count": 112,
+      "total_time": 0.0153961181640625
+    },
+    {
+      "average_time": 0.00012979507446289062,
+      "count": 110,
+      "counts_by_run": {
+        "6": 100,
+        "7": 10
+      },
+      "distinct_values": 100,
+      "examples": [
+        "SELECT COUNT(*) FROM \"res_partner\" WHERE (\"res_partner\".\"active\" IS TRUE AND \"res_partner\".\"parent_id\" IN %s)"
+      ],
+      "fingerprint": "6f36f7458572319fd73794d3259ba1c06f2c624153127069a348453412174f14",
+      "max_time": 0.0002617835998535156,
+      "min_time": 7.987022399902344e-05,
+      "sources": [
+        {
+          "count": 110,
+          "function": "search_in_loop",
+          "line": 18,
+          "path": "<string>"
+        }
+      ],
+      "sql": "select count (*) from \"res_partner\" where (\"res_partner\".\"active\" is true and \"res_partner\".\"parent_id\" in (?+))",
+      "time_share": 0.34077859406920963,
+      "timed_count": 110,
+      "total_time": 0.014277458190917969
+    },
+    {
+      "average_time": 0.00036454200744628906,
+      "count": 2,
+      "counts_by_run": {
+        "2": 1,
+        "3": 1
+      },
+      "distinct_values": 1,
+      "examples": [
+        "SELECT \"res_country\".\"id\", \"res_country\".\"name\"->>%s, \"res_country\".\"code\", \"res_country\".\"address_format\", \"res_country\".\"address_view_id\", \"res_country\".\"currency_id\", \"res_country\".\"phone_code\", \"res_country\".\"name_position\", \"res_country\".\"vat_label\"->>%s, \"res_country\".\"state_required\", \"res_country\".\"zip_applicability\", \"res_country\".\"create_uid\", \"res_country\".\"create_date\", \"res_country\".\"write_uid\", \"res_country\".\"write_date\" FROM \"res_country\" WHERE \"res_country\".\"id\" IN %s"
+      ],
+      "fingerprint": "0f80fbe5db9808e27d271e2499c6a595494837b67f4c331e73a0542761d848ea",
+      "max_time": 0.0004260540008544922,
+      "min_time": 0.00030303001403808594,
+      "sources": [
+        {
+          "count": 2,
+          "function": "batch_read",
+          "line": 27,
+          "path": "<string>"
+        }
+      ],
+      "sql": "select \"res_country\".\"id\", \"res_country\".\"name\" ->> ?, \"res_country\".\"code\", \"res_country\".\"address_format\", \"res_country\".\"address_view_id\", \"res_country\".\"currency_id\", \"res_country\".\"phone_code\", \"res_country\".\"name_position\", \"res_country\".\"vat_label\" ->> ?, \"res_country\".\"state_required\", \"res_country\".\"zip_applicability\", \"res_country\".\"create_uid\", \"res_country\".\"create_date\", \"res_country\".\"write_uid\", \"res_country\".\"write_date\" from \"res_country\" where \"res_country\".\"id\" in (?+)",
+      "time_share": 0.017401992863930984,
+      "timed_count": 2,
+      "total_time": 0.0007290840148925781
+    },
+    {
+      "average_time": 0.00024247169494628906,
+      "count": 2,
+      "counts_by_run": {
+        "0": 1,
+        "1": 1
+      },
+      "distinct_values": 1,
+      "examples": [
+        "SELECT \"properties_base_definition\".\"id\", \"properties_base_definition\".\"properties_field_id\", \"properties_base_definition\".\"properties_definition\", \"properties_base_definition\".\"create_uid\", \"properties_base_definition\".\"create_date\", \"properties_base_definition\".\"write_uid\", \"properties_base_definition\".\"write_date\" FROM \"properties_base_definition\" WHERE \"properties_base_definition\".\"id\" IN %s"
+      ],
+      "fingerprint": "663eb2befe6f35349ff84979fef483aab0f5390256ede6291dbe1bac1e59f843",
+      "max_time": 0.00028586387634277344,
+      "min_time": 0.0001990795135498047,
+      "sources": [
+        {
+          "count": 2,
+          "function": "create",
+          "line": 54,
+          "path": "base/models/properties_base_definition_mixin.py"
+        }
+      ],
+      "sql": "select \"properties_base_definition\".\"id\", \"properties_base_definition\".\"properties_field_id\", \"properties_base_definition\".\"properties_definition\", \"properties_base_definition\".\"create_uid\", \"properties_base_definition\".\"create_date\", \"properties_base_definition\".\"write_uid\", \"properties_base_definition\".\"write_date\" from \"properties_base_definition\" where \"properties_base_definition\".\"id\" in (?+)",
+      "time_share": 0.011574772231927934,
+      "timed_count": 2,
+      "total_time": 0.0004849433898925781
+    },
+    {
+      "average_time": 0.0002409219741821289,
+      "count": 2,
+      "counts_by_run": {
+        "0": 1,
+        "1": 1
+      },
+      "distinct_values": 1,
+      "examples": [
+        "SELECT \"res_users\".\"id\", \"res_users\".\"partner_id\", \"res_users\".\"login\", \"res_users\".\"signature\", \"res_users\".\"active\", \"res_users\".\"action_id\", \"res_users\".\"share\", \"res_users\".\"company_id\", \"res_users\".\"create_uid\", \"res_users\".\"create_date\", \"res_users\".\"write_uid\", \"res_users\".\"write_date\", \"res_users\".\"totp_last_counter\", \"res_users\".\"tour_enabled\" FROM \"res_users\" WHERE \"res_users\".\"id\" IN %s"
+      ],
+      "fingerprint": "6a21aa4c6638164cab9dbd0cccefb6a118057231183777f6bd794950701af3cd",
+      "max_time": 0.0002639293670654297,
+      "min_time": 0.00021791458129882812,
+      "sources": [
+        {
+          "count": 2,
+          "function": "default_get",
+          "line": 287,
+          "path": "base/models/res_partner.py"
+        }
+      ],
+      "sql": "select \"res_users\".\"id\", \"res_users\".\"partner_id\", \"res_users\".\"login\", \"res_users\".\"signature\", \"res_users\".\"active\", \"res_users\".\"action_id\", \"res_users\".\"share\", \"res_users\".\"company_id\", \"res_users\".\"create_uid\", \"res_users\".\"create_date\", \"res_users\".\"write_uid\", \"res_users\".\"write_date\", \"res_users\".\"totp_last_counter\", \"res_users\".\"tour_enabled\" from \"res_users\" where \"res_users\".\"id\" in (?+)",
+      "time_share": 0.011500793844998207,
+      "timed_count": 2,
+      "total_time": 0.0004818439483642578
+    },
+    {
+      "average_time": 0.002146601676940918,
+      "count": 2,
+      "counts_by_run": {
+        "0": 1,
+        "1": 1
+      },
+      "distinct_values": 1,
+      "examples": [
+        "INSERT INTO \"res_partner\" (\"active\", \"color\", \"create_date\", \"create_uid\", \"is_company\", \"lang\", \"name\", \"properties\", \"type\", \"tz\", \"user_id\", \"write_date\", \"write_uid\") VALUES %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s RETURNING \"id\"",
+        "INSERT INTO \"res_partner\" (\"active\", \"color\", \"create_date\", \"create_uid\", \"is_company\", \"lang\", \"name\", \"properties\", \"type\", \"tz\", \"user_id\", \"write_date\", \"write_uid\") VALUES %s, %s, %s, %s, %s, %s, %s, %s, %s, %s RETURNING \"id\""
+      ],
+      "fingerprint": "c24901d2fc2f0a5fc1a88879de979011eb5d102396be0db419b826ca554b2f80",
+      "max_time": 0.003720998764038086,
+      "min_time": 0.00057220458984375,
+      "sources": [
+        {
+          "count": 2,
+          "function": "create",
+          "line": 54,
+          "path": "base/models/properties_base_definition_mixin.py"
+        }
+      ],
+      "sql": "insert into \"res_partner\" (\"active\", \"color\", \"create_date\", \"create_uid\", \"is_company\", \"lang\", \"name\", \"properties\", \"type\", \"tz\", \"user_id\", \"write_date\", \"write_uid\") values (?+) returning \"id\"",
+      "time_share": 0.1024714471879677,
+      "timed_count": 2,
+      "total_time": 0.004293203353881836
+    },
+    {
+      "average_time": 0.0031169652938842773,
+      "count": 2,
+      "counts_by_run": {
+        "0": 1,
+        "1": 1
+      },
+      "distinct_values": 1,
+      "examples": [
+        " UPDATE \"res_partner\"\n                    SET \"commercial_company_name\" = \"__tmp\".\"commercial_company_name\"::\"varchar\", \"commercial_partner_id\" = \"__tmp\".\"commercial_partner_id\"::\"int4\", \"complete_name\" = \"__tmp\".\"complete_name\"::\"varchar\", \"partner_share\" = \"__tmp\".\"partner_share\"::\"bool\", \"write_date\" = \"__tmp\".\"write_date\"::\"timestamp\", \"write_uid\" = \"__tmp\".\"write_uid\"::\"int4\"\n                    FROM (VALUES %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s) AS \"__tmp\"(\"id\", \"commercial_company_name\", \"commercial_partner_id\", \"complete_name\", \"partner_share\", \"write_date\", \"write_uid\")\n                    WHERE \"res_partner\".\"id\" = \"__tmp\".\"id\"\n                ",
+        " UPDATE \"res_partner\"\n                    SET \"commercial_company_name\" = \"__tmp\".\"commercial_company_name\"::\"varchar\", \"commercial_partner_id\" = \"__tmp\".\"commercial_partner_id\"::\"int4\", \"complete_name\" = \"__tmp\".\"complete_name\"::\"varchar\", \"partner_share\" = \"__tmp\".\"partner_share\"::\"bool\", \"write_date\" = \"__tmp\".\"write_date\"::\"timestamp\", \"write_uid\" = \"__tmp\".\"write_uid\"::\"int4\"\n                    FROM (VALUES %s, %s, %s, %s, %s, %s, %s, %s, %s, %s) AS \"__tmp\"(\"id\", \"commercial_company_name\", \"commercial_partner_id\", \"complete_name\", \"partner_share\", \"write_date\", \"write_uid\")\n                    WHERE \"res_partner\".\"id\" = \"__tmp\".\"id\"\n                "
+      ],
+      "fingerprint": "e9efb21762658a571ca5a5817a4c06758d0e5500ac084b3d1d1faf57ca8e0390",
+      "max_time": 0.0055429935455322266,
+      "min_time": 0.0006909370422363281,
+      "sources": [],
+      "sql": "update \"res_partner\" set \"commercial_company_name\" = \"__tmp\".\"commercial_company_name\" :: \"varchar\", \"commercial_partner_id\" = \"__tmp\".\"commercial_partner_id\" :: \"int4\", \"complete_name\" = \"__tmp\".\"complete_name\" :: \"varchar\", \"partner_share\" = \"__tmp\".\"partner_share\" :: \"bool\", \"write_date\" = \"__tmp\".\"write_date\" :: \"timestamp\", \"write_uid\" = \"__tmp\".\"write_uid\" :: \"int4\" from (values (?+)) as \"__tmp\" (\"id\", \"commercial_company_name\", \"commercial_partner_id\", \"complete_name\", \"partner_share\", \"write_date\", \"write_uid\") where \"res_partner\".\"id\" = \"__tmp\".\"id\"",
+      "time_share": 0.1487932986962732,
+      "timed_count": 2,
+      "total_time": 0.006233930587768555
+    }
+  ],
+  "highest_average_time": [
+    "e9efb21762658a571ca5a5817a4c06758d0e5500ac084b3d1d1faf57ca8e0390",
+    "c24901d2fc2f0a5fc1a88879de979011eb5d102396be0db419b826ca554b2f80",
+    "0f80fbe5db9808e27d271e2499c6a595494837b67f4c331e73a0542761d848ea",
+    "663eb2befe6f35349ff84979fef483aab0f5390256ede6291dbe1bac1e59f843",
+    "6a21aa4c6638164cab9dbd0cccefb6a118057231183777f6bd794950701af3cd",
+    "effc3384798666fe6e4232c7596e3614f5c88f13730f482b1f88b24062987d58",
+    "6f36f7458572319fd73794d3259ba1c06f2c624153127069a348453412174f14"
+  ],
+  "highest_total_time": [
+    "effc3384798666fe6e4232c7596e3614f5c88f13730f482b1f88b24062987d58",
+    "6f36f7458572319fd73794d3259ba1c06f2c624153127069a348453412174f14",
+    "e9efb21762658a571ca5a5817a4c06758d0e5500ac084b3d1d1faf57ca8e0390",
+    "c24901d2fc2f0a5fc1a88879de979011eb5d102396be0db419b826ca554b2f80",
+    "0f80fbe5db9808e27d271e2499c6a595494837b67f4c331e73a0542761d848ea",
+    "663eb2befe6f35349ff84979fef483aab0f5390256ede6291dbe1bac1e59f843",
+    "6a21aa4c6638164cab9dbd0cccefb6a118057231183777f6bd794950701af3cd"
+  ],
+  "in_more_than_one_run": [
+    "effc3384798666fe6e4232c7596e3614f5c88f13730f482b1f88b24062987d58",
+    "6f36f7458572319fd73794d3259ba1c06f2c624153127069a348453412174f14",
+    "0f80fbe5db9808e27d271e2499c6a595494837b67f4c331e73a0542761d848ea",
+    "663eb2befe6f35349ff84979fef483aab0f5390256ede6291dbe1bac1e59f843",
+    "6a21aa4c6638164cab9dbd0cccefb6a118057231183777f6bd794950701af3cd",
+    "c24901d2fc2f0a5fc1a88879de979011eb5d102396be0db419b826ca554b2f80",
+    "e9efb21762658a571ca5a5817a4c06758d0e5500ac084b3d1d1faf57ca8e0390"
+  ],
+  "most_frequent": [
+    "effc3384798666fe6e4232c7596e3614f5c88f13730f482b1f88b24062987d58",
+    "6f36f7458572319fd73794d3259ba1c06f2c624153127069a348453412174f14",
+    "0f80fbe5db9808e27d271e2499c6a595494837b67f4c331e73a0542761d848ea",
+    "663eb2befe6f35349ff84979fef483aab0f5390256ede6291dbe1bac1e59f843",
+    "6a21aa4c6638164cab9dbd0cccefb6a118057231183777f6bd794950701af3cd",
+    "c24901d2fc2f0a5fc1a88879de979011eb5d102396be0db419b826ca554b2f80",
+    "e9efb21762658a571ca5a5817a4c06758d0e5500ac084b3d1d1faf57ca8e0390"
+  ],
+  "repeated_within_a_run": [
+    {
+      "distinct_values": 100,
+      "fingerprint": "effc3384798666fe6e4232c7596e3614f5c88f13730f482b1f88b24062987d58",
+      "most_in_one_run": 100
+    },
+    {
+      "distinct_values": 100,
+      "fingerprint": "6f36f7458572319fd73794d3259ba1c06f2c624153127069a348453412174f14",
+      "most_in_one_run": 100
+    }
+  ],
+  "rules_version": 1,
+  "runs": [
+    {
+      "operation": "batch_create",
+      "queries": 4,
+      "size": 100,
+      "skipped": 0
+    },
+    {
+      "operation": "batch_create",
+      "queries": 4,
+      "size": 10,
+      "skipped": 0
+    },
+    {
+      "operation": "batch_read",
+      "queries": 2,
+      "size": 100,
+      "skipped": 0
+    },
+    {
+      "operation": "batch_read",
+      "queries": 2,
+      "size": 10,
+      "skipped": 0
+    },
+    {
+      "operation": "browse_one_by_one",
+      "queries": 100,
+      "size": 100,
+      "skipped": 0
+    },
+    {
+      "operation": "browse_one_by_one",
+      "queries": 10,
+      "size": 10,
+      "skipped": 0
+    },
+    {
+      "operation": "search_in_loop",
+      "queries": 100,
+      "size": 100,
+      "skipped": 0
+    },
+    {
+      "operation": "search_in_loop",
+      "queries": 10,
+      "size": 10,
+      "skipped": 0
+    }
+  ],
+  "unreadable_queries": 0
+}

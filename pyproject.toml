@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "odoo-performance-intelligence"
+version = "0.0.1"
+description = "Offline analysis of Odoo 20 profiler output (early development)"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "ARMORA IT Technologies", email = "info@armorait.com" }]
+dependencies = []
+
+[project.scripts]
+opit = "opit.cli:main"
+
+[project.optional-dependencies]
+dev = ["pytest", "pytest-cov", "ruff", "mypy"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+opit = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.coverage.run]
+source = ["opit"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+fail_under = 90
+
+[tool.ruff]
+line-length = 100
+extend-exclude = ["proof"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "T20", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+"examples/*" = ["T20"]  # example scripts print their result
+
+[tool.mypy]
+strict = true
+packages = ["opit"]

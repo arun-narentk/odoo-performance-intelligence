@@ -1,0 +1,23 @@
+name: ci
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e '.[dev]' build
+      - run: pytest --cov
+      - run: ruff check .
+      - run: ruff format --check .
+      - run: mypy
+      - run: python -m build
+      - name: Smoke test the installed command
+        run: |
+          cp tests/fixtures/odoo20_search_in_loop_10.json /tmp/loop_10_1.json
+          opit analyze /tmp/loop_10_1.json --out /tmp/report
+          opit compare /tmp/loop_10_1.json /tmp/loop_10_1.json --out /tmp/cmp --fail-on-regression

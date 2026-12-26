@@ -1,0 +1,130 @@
+[
+  {
+    "callers": [
+      {
+        "function": "search_in_loop",
+        "line": 18,
+        "occurrence": null,
+        "path": "<string>",
+        "source": ""
+      }
+    ],
+    "confidence": "medium",
+    "description": "search_in_loop: <string>:18 sent this query 10 at 10 records, 100 at 100 records. The count follows the number of records.",
+    "evidence": {
+      "counts": [
+        10,
+        100
+      ],
+      "distinct_values": [
+        10,
+        100
+      ],
+      "growth": 1.0,
+      "sizes": [
+        10,
+        100
+      ],
+      "sql_time": [
+        0.001608133316040039,
+        0.01266932487487793
+      ]
+    },
+    "fingerprint": "select count (*) from \"res_partner\" where (\"res_partner\".\"active\" is true and \"res_partner\".\"parent_id\" in (?+))",
+    "functional_risk": "Batching can change ordering, access checks or error handling. Test it.",
+    "id": "48c6f8680e388904",
+    "impact": "100 database round trips at the largest size measured",
+    "investigate": "Look for a loop around this line that reads or searches one record at a time.",
+    "limitations": [
+      "SQL counts cannot prove N+1.",
+      "A loop that must query once per record looks the same as a mistake."
+    ],
+    "location": {
+      "function": "search_in_loop",
+      "line": 18,
+      "occurrence": null,
+      "path": "<string>",
+      "source": ""
+    },
+    "matched": [
+      "ran 100 times in one run",
+      "count rises with records (1.00 more queries per record)",
+      "values differ (100 distinct in 100)",
+      "all from one application line",
+      "it is a read"
+    ],
+    "missing": [],
+    "optimise": "Read or search all ids in one call, or group with _read_group.",
+    "references": [
+      "https://www.odoo.com/documentation/20.0/developer/reference/backend/performance.html"
+    ],
+    "rule": "OPIT001",
+    "severity": "high",
+    "title": "Likely N+1: one query per record",
+    "verdict": "likely_n_plus_one"
+  },
+  {
+    "callers": [
+      {
+        "function": "browse_one_by_one",
+        "line": 23,
+        "occurrence": null,
+        "path": "<string>",
+        "source": ""
+      }
+    ],
+    "confidence": "medium",
+    "description": "browse_one_by_one: <string>:23 sent this query 10 at 10 records, 100 at 100 records. The count follows the number of records.",
+    "evidence": {
+      "counts": [
+        10,
+        100
+      ],
+      "distinct_values": [
+        10,
+        100
+      ],
+      "growth": 1.0,
+      "sizes": [
+        10,
+        100
+      ],
+      "sql_time": [
+        0.0012884140014648438,
+        0.013192892074584961
+      ]
+    },
+    "fingerprint": "select \"res_partner\".\"id\", \"res_partner\".\"name\", \"res_partner\".\"complete_name\", \"res_partner\".\"parent_id\", \"res_partner\".\"ref\", \"res_partner\".\"lang\", \"res_partner\".\"tz\", \"res_partner\".\"user_id\", \"res_partner\".\"vat\", \"res_partner\".\"additional_identifiers\", \"res_partner\".\"website\", \"res_partner\".\"comment\", \"res_partner\".\"active\", \"res_partner\".\"employee\", \"res_partner\".\"function\", \"res_partner\".\"type\", \"res_partner\".\"street\", \"res_partner\".\"street2\", \"res_partner\".\"zip\", \"res_partner\".\"city\", \"res_partner\".\"state_id\", \"res_partner\".\"country_id\", \"res_partner\".\"partner_latitude\", \"res_partner\".\"partner_longitude\", \"res_partner\".\"email\", \"res_partner\".\"phone\", \"res_partner\".\"is_company\", \"res_partner\".\"industry_id\", \"res_partner\".\"company_id\", \"res_partner\".\"color\", \"res_partner\".\"partner_share\", \"res_partner\".\"commercial_partner_id\", \"res_partner\".\"commercial_company_name\", \"res_partner\".\"create_uid\", \"res_partner\".\"create_date\", \"res_partner\".\"write_uid\", \"res_partner\".\"write_date\" from \"res_partner\" where \"res_partner\".\"id\" in (?+)",
+    "functional_risk": "Batching can change ordering, access checks or error handling. Test it.",
+    "id": "b49b94c0bc3d63f9",
+    "impact": "100 database round trips at the largest size measured",
+    "investigate": "Look for a loop around this line that reads or searches one record at a time.",
+    "limitations": [
+      "SQL counts cannot prove N+1.",
+      "A loop that must query once per record looks the same as a mistake."
+    ],
+    "location": {
+      "function": "browse_one_by_one",
+      "line": 23,
+      "occurrence": null,
+      "path": "<string>",
+      "source": ""
+    },
+    "matched": [
+      "ran 100 times in one run",
+      "count rises with records (1.00 more queries per record)",
+      "values differ (100 distinct in 100)",
+      "all from one application line",
+      "it is a read"
+    ],
+    "missing": [],
+    "optimise": "Read or search all ids in one call, or group with _read_group.",
+    "references": [
+      "https://www.odoo.com/documentation/20.0/developer/reference/backend/performance.html"
+    ],
+    "rule": "OPIT001",
+    "severity": "high",
+    "title": "Likely N+1: one query per record",
+    "verdict": "likely_n_plus_one"
+  }
+]

@@ -1,0 +1,444 @@
+{
+ "name": "search_in_loop",
+ "session": "2026-12-26 21:51:03 ",
+ "create_date": "20261226-215103",
+ "init_stack_trace": [
+  [
+   "/srv/odoo/odoo-bin",
+   6,
+   "<module>",
+   ""
+  ],
+  [
+   "/srv/odoo/odoo/cli/command.py",
+   139,
+   "main",
+   ""
+  ],
+  [
+   "/srv/odoo/odoo/cli/shell.py",
+   161,
+   "run",
+   ""
+  ],
+  [
+   "/srv/odoo/odoo/cli/shell.py",
+   147,
+   "shell",
+   ""
+  ],
+  [
+   "/srv/odoo/odoo/cli/shell.py",
+   82,
+   "console",
+   ""
+  ],
+  [
+   "<string>",
+   55,
+   "<module>",
+   ""
+  ],
+  [
+   "<string>",
+   44,
+   "run",
+   ""
+  ]
+ ],
+ "duration": 0.0025730133056640625,
+ "collectors": {
+  "sql": [
+   {
+    "query": "SELECT COUNT(*) FROM \"res_partner\" WHERE (\"res_partner\".\"active\" IS TRUE AND \"res_partner\".\"parent_id\" IN %s)",
+    "full_query": "value 0",
+    "start": 1798321863.1611211,
+    "time": 0.0002617835998535156,
+    "stack": [
+     [
+      "<string>",
+      18,
+      "search_in_loop",
+      ""
+     ],
+     [
+      "/srv/odoo/odoo/orm/models.py",
+      1428,
+      "search_count",
+      ""
+     ],
+     [
+      "/srv/odoo/odoo/orm/query.py",
+      303,
+      "__len__",
+      ""
+     ],
+     [
+      "/srv/odoo/odoo/orm/environments.py",
+      561,
+      "execute_query",
+      ""
+     ],
+     [
+      "/srv/odoo/odoo/sql_db.py",
+      413,
+      "execute",
+      ""
+     ]
+    ],
+    "exec_context": []
+   },
+   {
+    "query": "SELECT COUNT(*) FROM \"res_partner\" WHERE (\"res_partner\".\"active\" IS TRUE AND \"res_partner\".\"parent_id\" IN %s)",
+    "full_query": "value 1",
+    "start": 1798321863.1615381,
+    "time": 0.00019288063049316406,
+    "stack": [
+     [
+      "<string>",
+      18,
+      "search_in_loop",
+      ""
+     ],
+     [
+      "/srv/odoo/odoo/orm/models.py",
+      1428,
+      "search_count",
+      ""
+     ],
+     [
+      "/srv/odoo/odoo/orm/query.py",
+      303,
+      "__len__",
+      ""
+     ],
+     [
+      "/srv/odoo/odoo/orm/environments.py",
+      561,
+      "execute_query",
+      ""
+     ],
+     [
+      "/srv/odoo/odoo/sql_db.py",
+      413,
+      "execute",
+      ""
+     ]
+    ],
+    "exec_context": []
+   },
+   {
+    "query": "SELECT COUNT(*) FROM \"res_partner\" WHERE (\"res_partner\".\"active\" IS TRUE AND \"res_partner\".\"parent_id\" IN %s)",
+    "full_query": "value 2",
+    "start": 1798321863.161831,
+    "time": 0.0001430511474609375,
+    "stack": [
+     [
+      "<string>",
+      18,
+      "search_in_loop",
+      ""
+     ],
+     [
+      "/srv/odoo/odoo/orm/models.py",
+      1428,
+      "search_count",
+      ""
+     ],
+     [
+      "/srv/odoo/odoo/orm/query.py",
+      303,
+      "__len__",
+      ""
+     ],
+     [
+      "/srv/odoo/odoo/orm/environments.py",
+      561,
+      "execute_query",
+      ""
+     ],
+     [
+      "/srv/odoo/odoo/sql_db.py",
+      413,
+      "execute",
+      ""
+     ]
+    ],
+    "exec_context": []
+   },
+   {
+    "query": "SELECT COUNT(*) FROM \"res_partner\" WHERE (\"res_partner\".\"active\" IS TRUE AND \"res_partner\".\"parent_id\" IN %s)",
+    "full_query": "value 3",
+    "start": 1798321863.1620638,
+    "time": 0.0001430511474609375,
+    "stack": [
+     [
+      "<string>",
+      18,
+      "search_in_loop",
+      ""
+     ],
+     [
+      "/srv/odoo/odoo/orm/models.py",
+      1428,
+      "search_count",
+      ""
+     ],
+     [
+      "/srv/odoo/odoo/orm/query.py",
+      303,
+      "__len__",
+      ""
+     ],
+     [
+      "/srv/odoo/odoo/orm/environments.py",
+      561,
+      "execute_query",
+      ""
+     ],
+     [
+      "/srv/odoo/odoo/sql_db.py",
+      413,
+      "execute",
+      ""
+     ]
+    ],
+    "exec_context": []
+   },
+   {
+    "query": "SELECT COUNT(*) FROM \"res_partner\" WHERE (\"res_partner\".\"active\" IS TRUE AND \"res_partner\".\"parent_id\" IN %s)",
+    "full_query": "value 4",
+    "start": 1798321863.162291,
+    "time": 0.00018286705017089844,
+    "stack": [
+     [
+      "<string>",
+      18,
+      "search_in_loop",
+      ""
+     ],
+     [
+      "/srv/odoo/odoo/orm/models.py",
+      1428,
+      "search_count",
+      ""
+     ],
+     [
+      "/srv/odoo/odoo/orm/query.py",
+      303,
+      "__len__",
+      ""
+     ],
+     [
+      "/srv/odoo/odoo/orm/environments.py",
+      561,
+      "execute_query",
+      ""
+     ],
+     [
+      "/srv/odoo/odoo/sql_db.py",
+      413,
+      "execute",
+      ""
+     ]
+    ],
+    "exec_context": []
+   },
+   {
+    "query": "SELECT COUNT(*) FROM \"res_partner\" WHERE (\"res_partner\".\"active\" IS TRUE AND \"res_partner\".\"parent_id\" IN %s)",
+    "full_query": "value 5",
+    "start": 1798321863.162555,
+    "time": 0.00013709068298339844,
+    "stack": [
+     [
+      "<string>",
+      18,
+      "search_in_loop",
+      ""
+     ],
+     [
+      "/srv/odoo/odoo/orm/models.py",
+      1428,
+      "search_count",
+      ""
+     ],
+     [
+      "/srv/odoo/odoo/orm/query.py",
+      303,
+      "__len__",
+      ""
+     ],
+     [
+      "/srv/odoo/odoo/orm/environments.py",
+      561,
+      "execute_query",
+      ""
+     ],
+     [
+      "/srv/odoo/odoo/sql_db.py",
+      413,
+      "execute",
+      ""
+     ]
+    ],
+    "exec_context": []
+   },
+   {
+    "query": "SELECT COUNT(*) FROM \"res_partner\" WHERE (\"res_partner\".\"active\" IS TRUE AND \"res_partner\".\"parent_id\" IN %s)",
+    "full_query": "value 6",
+    "start": 1798321863.162773,
+    "time": 0.0001361370086669922,
+    "stack": [
+     [
+      "<string>",
+      18,
+      "search_in_loop",
+      ""
+     ],
+     [
+      "/srv/odoo/odoo/orm/models.py",
+      1428,
+      "search_count",
+      ""
+     ],
+     [
+      "/srv/odoo/odoo/orm/query.py",
+      303,
+      "__len__",
+      ""
+     ],
+     [
+      "/srv/odoo/odoo/orm/environments.py",
+      561,
+      "execute_query",
+      ""
+     ],
+     [
+      "/srv/odoo/odoo/sql_db.py",
+      413,
+      "execute",
+      ""
+     ]
+    ],
+    "exec_context": []
+   },
+   {
+    "query": "SELECT COUNT(*) FROM \"res_partner\" WHERE (\"res_partner\".\"active\" IS TRUE AND \"res_partner\".\"parent_id\" IN %s)",
+    "full_query": "value 7",
+    "start": 1798321863.162988,
+    "time": 0.00013709068298339844,
+    "stack": [
+     [
+      "<string>",
+      18,
+      "search_in_loop",
+      ""
+     ],
+     [
+      "/srv/odoo/odoo/orm/models.py",
+      1428,
+      "search_count",
+      ""
+     ],
+     [
+      "/srv/odoo/odoo/orm/query.py",
+      303,
+      "__len__",
+      ""
+     ],
+     [
+      "/srv/odoo/odoo/orm/environments.py",
+      561,
+      "execute_query",
+      ""
+     ],
+     [
+      "/srv/odoo/odoo/sql_db.py",
+      413,
+      "execute",
+      ""
+     ]
+    ],
+    "exec_context": []
+   },
+   {
+    "query": "SELECT COUNT(*) FROM \"res_partner\" WHERE (\"res_partner\".\"active\" IS TRUE AND \"res_partner\".\"parent_id\" IN %s)",
+    "full_query": "value 8",
+    "start": 1798321863.1632059,
+    "time": 0.0001380443572998047,
+    "stack": [
+     [
+      "<string>",
+      18,
+      "search_in_loop",
+      ""
+     ],
+     [
+      "/srv/odoo/odoo/orm/models.py",
+      1428,
+      "search_count",
+      ""
+     ],
+     [
+      "/srv/odoo/odoo/orm/query.py",
+      303,
+      "__len__",
+      ""
+     ],
+     [
+      "/srv/odoo/odoo/orm/environments.py",
+      561,
+      "execute_query",
+      ""
+     ],
+     [
+      "/srv/odoo/odoo/sql_db.py",
+      413,
+      "execute",
+      ""
+     ]
+    ],
+    "exec_context": []
+   },
+   {
+    "query": "SELECT COUNT(*) FROM \"res_partner\" WHERE (\"res_partner\".\"active\" IS TRUE AND \"res_partner\".\"parent_id\" IN %s)",
+    "full_query": "value 9",
+    "start": 1798321863.1634219,
+    "time": 0.0001361370086669922,
+    "stack": [
+     [
+      "<string>",
+      18,
+      "search_in_loop",
+      ""
+     ],
+     [
+      "/srv/odoo/odoo/orm/models.py",
+      1428,
+      "search_count",
+      ""
+     ],
+     [
+      "/srv/odoo/odoo/orm/query.py",
+      303,
+      "__len__",
+      ""
+     ],
+     [
+      "/srv/odoo/odoo/orm/environments.py",
+      561,
+      "execute_query",
+      ""
+     ],
+     [
+      "/srv/odoo/odoo/sql_db.py",
+      413,
+      "execute",
+      ""
+     ]
+    ],
+    "exec_context": []
+   }
+  ]
+ }
+}

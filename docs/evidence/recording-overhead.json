@@ -1,0 +1,98 @@
+{
+ "create_batched_100": [
+  44.46,
+  45.71
+ ],
+ "create_batched_300": [
+  161.16,
+  172.02
+ ],
+ "create_batched_500": [
+  318.99,
+  367.54
+ ],
+ "lookup_shared_value_10": [
+  3.95,
+  4.16
+ ],
+ "lookup_shared_value_100": [
+  29.08,
+  30.32
+ ],
+ "lookup_shared_value_50": [
+  14.65,
+  15.42
+ ],
+ "read_one_by_one_10": [
+  5.25,
+  5.35
+ ],
+ "read_one_by_one_100": [
+  51.83,
+  55.13
+ ],
+ "read_one_by_one_50": [
+  25.57,
+  26.62
+ ],
+ "read_prefetched_10": [
+  1.34,
+  1.4
+ ],
+ "read_prefetched_100": [
+  1.96,
+  2.07
+ ],
+ "read_prefetched_50": [
+  2.11,
+  2.02
+ ],
+ "report_totals_10": [
+  0.67,
+  0.67
+ ],
+ "report_totals_100": [
+  1.04,
+  1.12
+ ],
+ "report_totals_50": [
+  0.69,
+  0.77
+ ],
+ "same_question_10": [
+  2.01,
+  2.09
+ ],
+ "same_question_100": [
+  17.01,
+  19.0
+ ],
+ "same_question_50": [
+  8.05,
+  7.45
+ ],
+ "search_per_record_10": [
+  2.71,
+  2.7
+ ],
+ "search_per_record_100": [
+  18.78,
+  20.04
+ ],
+ "search_per_record_50": [
+  10.2,
+  11.16
+ ],
+ "write_per_record_10": [
+  4.51,
+  4.92
+ ],
+ "write_per_record_100": [
+  39.31,
+  40.95
+ ],
+ "write_per_record_50": [
+  46.9,
+  37.35
+ ]
+}

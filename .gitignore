@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.egg-info/
+.coverage
+.*_cache/
+build/
+opit-report/
+dist/
+# profiler files hold real values and local paths
+proof/samples/
+proof/workload_samples/
+proof/bench_samples/
+proof/bench_after/

@@ -1,0 +1,472 @@
+[
+  {
+    "callers": [
+      {
+        "function": "read_one_by_one",
+        "line": 25,
+        "occurrence": null,
+        "path": "workloads.py",
+        "source": ""
+      }
+    ],
+    "confidence": "high",
+    "description": "read_one_by_one: workloads.py:25 sent this query 10 at 10 records, 50 at 50 records, 100 at 100 records. The count follows the number of records.",
+    "evidence": {
+      "counts": [
+        10,
+        50,
+        100
+      ],
+      "distinct_values": [
+        10,
+        50,
+        100
+      ],
+      "growth": 1.0,
+      "sizes": [
+        10,
+        50,
+        100
+      ],
+      "sql_time": [
+        0.002444744110107422,
+        0.010621309280395508,
+        0.021410465240478516
+      ]
+    },
+    "fingerprint": "select \"res_partner\".\"id\", \"res_partner\".\"name\", \"res_partner\".\"complete_name\", \"res_partner\".\"parent_id\", \"res_partner\".\"ref\", \"res_partner\".\"lang\", \"res_partner\".\"tz\", \"res_partner\".\"user_id\", \"res_partner\".\"vat\", \"res_partner\".\"additional_identifiers\", \"res_partner\".\"website\", \"res_partner\".\"comment\", \"res_partner\".\"active\", \"res_partner\".\"employee\", \"res_partner\".\"function\", \"res_partner\".\"type\", \"res_partner\".\"street\", \"res_partner\".\"street2\", \"res_partner\".\"zip\", \"res_partner\".\"city\", \"res_partner\".\"state_id\", \"res_partner\".\"country_id\", \"res_partner\".\"partner_latitude\", \"res_partner\".\"partner_longitude\", \"res_partner\".\"email\", \"res_partner\".\"phone\", \"res_partner\".\"is_company\", \"res_partner\".\"industry_id\", \"res_partner\".\"company_id\", \"res_partner\".\"color\", \"res_partner\".\"partner_share\", \"res_partner\".\"commercial_partner_id\", \"res_partner\".\"commercial_company_name\", \"res_partner\".\"create_uid\", \"res_partner\".\"create_date\", \"res_partner\".\"write_uid\", \"res_partner\".\"write_date\" from \"res_partner\" where \"res_partner\".\"id\" in (?+)",
+    "functional_risk": "Batching can change ordering, access checks or error handling. Test it.",
+    "id": "12612903ce3ab9c7",
+    "impact": "100 database round trips at the largest size measured",
+    "investigate": "Look for a loop around this line that reads or searches one record at a time.",
+    "limitations": [
+      "SQL counts cannot prove N+1.",
+      "A loop that must query once per record looks the same as a mistake."
+    ],
+    "location": {
+      "function": "read_one_by_one",
+      "line": 25,
+      "occurrence": null,
+      "path": "workloads.py",
+      "source": ""
+    },
+    "matched": [
+      "ran 100 times in one run",
+      "count rises with records (1.00 more queries per record)",
+      "values differ (100 distinct in 100)",
+      "all from one application line",
+      "it is a read"
+    ],
+    "missing": [],
+    "optimise": "Read or search all ids in one call, or group with _read_group.",
+    "references": [
+      "https://www.odoo.com/documentation/20.0/developer/reference/backend/performance.html"
+    ],
+    "rule": "OPIT001",
+    "severity": "high",
+    "title": "Likely N+1: one query per record",
+    "verdict": "likely_n_plus_one"
+  },
+  {
+    "callers": [
+      {
+        "function": "search_per_record",
+        "line": 31,
+        "occurrence": null,
+        "path": "workloads.py",
+        "source": ""
+      }
+    ],
+    "confidence": "high",
+    "description": "search_per_record: workloads.py:31 sent this query 10 at 10 records, 50 at 50 records, 100 at 100 records. The count follows the number of records.",
+    "evidence": {
+      "counts": [
+        10,
+        50,
+        100
+      ],
+      "distinct_values": [
+        10,
+        50,
+        100
+      ],
+      "growth": 1.0,
+      "sizes": [
+        10,
+        50,
+        100
+      ],
+      "sql_time": [
+        0.0015871524810791016,
+        0.006506443023681641,
+        0.009870290756225586
+      ]
+    },
+    "fingerprint": "select \"res_partner\".\"id\" from \"res_partner\" where (\"res_partner\".\"active\" is true and \"res_partner\".\"parent_id\" in (?+)) order by \"res_partner\".\"complete_name\" asc, \"res_partner\".\"id\" desc",
+    "functional_risk": "Batching can change ordering, access checks or error handling. Test it.",
+    "id": "62968b812a10bcd9",
+    "impact": "100 database round trips at the largest size measured",
+    "investigate": "Look for a loop around this line that reads or searches one record at a time.",
+    "limitations": [
+      "SQL counts cannot prove N+1.",
+      "A loop that must query once per record looks the same as a mistake."
+    ],
+    "location": {
+      "function": "search_per_record",
+      "line": 31,
+      "occurrence": null,
+      "path": "workloads.py",
+      "source": ""
+    },
+    "matched": [
+      "ran 100 times in one run",
+      "count rises with records (1.00 more queries per record)",
+      "values differ (100 distinct in 100)",
+      "all from one application line",
+      "it is a read"
+    ],
+    "missing": [],
+    "optimise": "Read or search all ids in one call, or group with _read_group.",
+    "references": [
+      "https://www.odoo.com/documentation/20.0/developer/reference/backend/performance.html"
+    ],
+    "rule": "OPIT001",
+    "severity": "high",
+    "title": "Likely N+1: one query per record",
+    "verdict": "likely_n_plus_one"
+  },
+  {
+    "callers": [
+      {
+        "function": "write_per_record",
+        "line": 38,
+        "occurrence": null,
+        "path": "workloads.py",
+        "source": ""
+      }
+    ],
+    "confidence": "medium",
+    "description": "write_per_record: workloads.py:38 sent this query 10 at 10 records, 50 at 50 records, 100 at 100 records. The count follows records, but it writes.",
+    "evidence": {
+      "counts": [
+        10,
+        50,
+        100
+      ],
+      "distinct_values": [
+        10,
+        50,
+        100
+      ],
+      "growth": 1.0,
+      "sizes": [
+        10,
+        50,
+        100
+      ],
+      "sql_time": [
+        0.001623392105102539,
+        0.01972341537475586,
+        0.032932281494140625
+      ]
+    },
+    "fingerprint": "update \"res_partner\" set \"ref\" = \"__tmp\".\"ref\" :: \"varchar\", \"write_date\" = \"__tmp\".\"write_date\" :: \"timestamp\", \"write_uid\" = \"__tmp\".\"write_uid\" :: \"int4\" from (values (?+)) as \"__tmp\" (\"id\", \"ref\", \"write_date\", \"write_uid\") where \"res_partner\".\"id\" = \"__tmp\".\"id\"",
+    "functional_risk": "Batching can change ordering, access checks or error handling. Test it.",
+    "id": "c4762ded8b31ffc9",
+    "impact": "100 database round trips at the largest size measured",
+    "investigate": "Look for a loop around this line that reads or searches one record at a time.",
+    "limitations": [
+      "SQL counts cannot prove N+1.",
+      "A loop that must query once per record looks the same as a mistake."
+    ],
+    "location": {
+      "function": "write_per_record",
+      "line": 38,
+      "occurrence": null,
+      "path": "workloads.py",
+      "source": ""
+    },
+    "matched": [
+      "ran 100 times in one run",
+      "count rises with records (1.00 more queries per record)",
+      "values differ (100 distinct in 100)",
+      "all from one application line"
+    ],
+    "missing": [],
+    "optimise": "Read or search all ids in one call, or group with _read_group.",
+    "references": [
+      "https://www.odoo.com/documentation/20.0/developer/reference/backend/performance.html"
+    ],
+    "rule": "OPIT002",
+    "severity": "high",
+    "title": "Possible N+1: repeated query",
+    "verdict": "possible_n_plus_one"
+  },
+  {
+    "callers": [],
+    "confidence": "medium",
+    "description": "create_batched: an unknown place sent this query 1 at 100 records, 3 at 300 records, 5 at 500 records. The count does not follow the number of records closely.",
+    "evidence": {
+      "counts": [
+        1,
+        3,
+        5
+      ],
+      "distinct_values": [
+        1,
+        3,
+        5
+      ],
+      "growth": 0.01,
+      "sizes": [
+        100,
+        300,
+        500
+      ],
+      "sql_time": [
+        0.007727861404418945,
+        0.03691983222961426,
+        0.09917902946472168
+      ]
+    },
+    "fingerprint": "update \"res_partner\" set \"commercial_company_name\" = \"__tmp\".\"commercial_company_name\" :: \"varchar\", \"commercial_partner_id\" = \"__tmp\".\"commercial_partner_id\" :: \"int4\", \"complete_name\" = \"__tmp\".\"complete_name\" :: \"varchar\", \"partner_share\" = \"__tmp\".\"partner_share\" :: \"bool\", \"write_date\" = \"__tmp\".\"write_date\" :: \"timestamp\", \"write_uid\" = \"__tmp\".\"write_uid\" :: \"int4\" from (values (?+)) as \"__tmp\" (\"id\", \"commercial_company_name\", \"commercial_partner_id\", \"complete_name\", \"partner_share\", \"write_date\", \"write_uid\") where \"res_partner\".\"id\" = \"__tmp\".\"id\"",
+    "functional_risk": "Batching can change ordering, access checks or error handling. Test it.",
+    "id": "2a4ded5de4044329",
+    "impact": "5 database round trips at the largest size measured",
+    "investigate": "Check whether the same result can be asked once and reused.",
+    "limitations": [
+      "SQL counts cannot prove N+1.",
+      "A loop that must query once per record looks the same as a mistake."
+    ],
+    "location": null,
+    "matched": [
+      "ran 5 times in one run",
+      "values differ (5 distinct in 5)"
+    ],
+    "missing": [
+      "an application line in the stack"
+    ],
+    "optimise": "No change is advised from this evidence alone.",
+    "references": [
+      "https://www.odoo.com/documentation/20.0/developer/reference/backend/performance.html"
+    ],
+    "rule": "OPIT003",
+    "severity": "high",
+    "title": "Repeated query",
+    "verdict": "repeated_query"
+  },
+  {
+    "callers": [
+      {
+        "function": "same_question",
+        "line": 51,
+        "occurrence": null,
+        "path": "workloads.py",
+        "source": ""
+      }
+    ],
+    "confidence": "medium",
+    "description": "same_question: workloads.py:51 sent this query 10 at 10 records, 50 at 50 records, 100 at 100 records. Many calls ask with the same values, so it is repeated work, not one per record.",
+    "evidence": {
+      "counts": [
+        10,
+        50,
+        100
+      ],
+      "distinct_values": [
+        1,
+        1,
+        1
+      ],
+      "growth": 1.0,
+      "sizes": [
+        10,
+        50,
+        100
+      ],
+      "sql_time": [
+        0.0017337799072265625,
+        0.005181550979614258,
+        0.02601170539855957
+      ]
+    },
+    "fingerprint": "select count (*) from \"res_partner\" where \"res_partner\".\"active\" is true",
+    "functional_risk": "Batching can change ordering, access checks or error handling. Test it.",
+    "id": "47184f1f3a3ba598",
+    "impact": "100 database round trips at the largest size measured",
+    "investigate": "Check whether the same result can be asked once and reused.",
+    "limitations": [
+      "SQL counts cannot prove N+1.",
+      "A loop that must query once per record looks the same as a mistake."
+    ],
+    "location": {
+      "function": "same_question",
+      "line": 51,
+      "occurrence": null,
+      "path": "workloads.py",
+      "source": ""
+    },
+    "matched": [
+      "ran 100 times in one run",
+      "count rises with records (1.00 more queries per record)",
+      "all from one application line",
+      "it is a read"
+    ],
+    "missing": [],
+    "optimise": "No change is advised from this evidence alone.",
+    "references": [
+      "https://www.odoo.com/documentation/20.0/developer/reference/backend/performance.html"
+    ],
+    "rule": "OPIT003",
+    "severity": "high",
+    "title": "Repeated query",
+    "verdict": "repeated_query"
+  },
+  {
+    "callers": [
+      {
+        "function": "lookup_shared_value",
+        "line": 57,
+        "occurrence": null,
+        "path": "workloads.py",
+        "source": ""
+      }
+    ],
+    "confidence": "medium",
+    "description": "lookup_shared_value: workloads.py:57 sent this query 10 at 10 records, 50 at 50 records, 100 at 100 records. Many calls ask with the same values, so it is repeated work, not one per record.",
+    "evidence": {
+      "counts": [
+        10,
+        50,
+        100
+      ],
+      "distinct_values": [
+        3,
+        3,
+        3
+      ],
+      "growth": 1.0,
+      "sizes": [
+        10,
+        50,
+        100
+      ],
+      "sql_time": [
+        0.0014693737030029297,
+        0.009815454483032227,
+        0.018910646438598633
+      ]
+    },
+    "fingerprint": "select count (*) from \"res_partner\" where (\"res_partner\".\"active\" is true and \"res_partner\".\"country_id\" in (?+))",
+    "functional_risk": "Batching can change ordering, access checks or error handling. Test it.",
+    "id": "f7988569ce4ee82e",
+    "impact": "100 database round trips at the largest size measured",
+    "investigate": "Check whether the same result can be asked once and reused.",
+    "limitations": [
+      "SQL counts cannot prove N+1.",
+      "A loop that must query once per record looks the same as a mistake."
+    ],
+    "location": {
+      "function": "lookup_shared_value",
+      "line": 57,
+      "occurrence": null,
+      "path": "workloads.py",
+      "source": ""
+    },
+    "matched": [
+      "ran 100 times in one run",
+      "count rises with records (1.00 more queries per record)",
+      "all from one application line",
+      "it is a read"
+    ],
+    "missing": [],
+    "optimise": "No change is advised from this evidence alone.",
+    "references": [
+      "https://www.odoo.com/documentation/20.0/developer/reference/backend/performance.html"
+    ],
+    "rule": "OPIT003",
+    "severity": "high",
+    "title": "Repeated query",
+    "verdict": "repeated_query"
+  },
+  {
+    "callers": [
+      {
+        "function": "create",
+        "line": 54,
+        "occurrence": null,
+        "path": "base/models/properties_base_definition_mixin.py",
+        "source": ""
+      },
+      {
+        "function": "create",
+        "line": 1035,
+        "occurrence": null,
+        "path": "base/models/res_partner.py",
+        "source": ""
+      },
+      {
+        "function": "create_batched",
+        "line": 70,
+        "occurrence": null,
+        "path": "workloads.py",
+        "source": ""
+      }
+    ],
+    "confidence": "medium",
+    "description": "create_batched: base/models/properties_base_definition_mixin.py:54 sent this query 1 at 100 records, 3 at 300 records, 5 at 500 records. The count does not follow the number of records closely.",
+    "evidence": {
+      "counts": [
+        1,
+        3,
+        5
+      ],
+      "distinct_values": [
+        1,
+        3,
+        5
+      ],
+      "growth": 0.01,
+      "sizes": [
+        100,
+        300,
+        500
+      ],
+      "sql_time": [
+        0.0036351680755615234,
+        0.010730981826782227,
+        0.01775336265563965
+      ]
+    },
+    "fingerprint": "insert into \"res_partner\" (\"active\", \"color\", \"create_date\", \"create_uid\", \"is_company\", \"lang\", \"name\", \"properties\", \"type\", \"tz\", \"user_id\", \"write_date\", \"write_uid\") values (?+) returning \"id\"",
+    "functional_risk": "Batching can change ordering, access checks or error handling. Test it.",
+    "id": "8290ad240a38596e",
+    "impact": "5 database round trips at the largest size measured",
+    "investigate": "Check whether the same result can be asked once and reused.",
+    "limitations": [
+      "SQL counts cannot prove N+1.",
+      "A loop that must query once per record looks the same as a mistake."
+    ],
+    "location": {
+      "function": "create",
+      "line": 54,
+      "occurrence": null,
+      "path": "base/models/properties_base_definition_mixin.py",
+      "source": "return super().create(vals_list)"
+    },
+    "matched": [
+      "ran 5 times in one run",
+      "values differ (5 distinct in 5)",
+      "all from one application line"
+    ],
+    "missing": [],
+    "optimise": "No change is advised from this evidence alone.",
+    "references": [
+      "https://www.odoo.com/documentation/20.0/developer/reference/backend/performance.html"
+    ],
+    "rule": "OPIT003",
+    "severity": "medium",
+    "title": "Repeated query",
+    "verdict": "repeated_query"
+  }
+]
