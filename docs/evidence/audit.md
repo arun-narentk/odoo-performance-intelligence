@@ -31,12 +31,12 @@ Wheel built from the repository files, installed in a new environment, run outsi
 passed and 3 were skipped (they need local profiler samples).
 
 ## Not done
-CI workflow written but never run (no remote). Not tested on Linux or Windows, on other Python
-versions, by another developer, or on a large real application.
+CI passed on GitHub (Linux, Python 3.12) on 27-Dec-2026, run 1, commit `ff2eab1`. Not tested
+on Windows, on other Python versions, by another developer, or on a large real application.
 
 ## Release view
 | Use | Ready? |
 |---|---|
 | Your own development | yes, check findings by hand |
-| Public experimental release | not yet: run CI, clean local paths in `docs/` and `proof/` |
+| Public experimental release | not yet: review the planning notes in `docs/`, get another developer to try it |
 | Production diagnosis | no |
