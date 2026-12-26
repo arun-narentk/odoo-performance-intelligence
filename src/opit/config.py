@@ -1,4 +1,4 @@
-"""Settings, with defaults from the MVP specification."""
+"""Settings and their default values."""
 
 import tomllib
 from dataclasses import dataclass, fields

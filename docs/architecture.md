@@ -1,7 +1,5 @@
 # Architecture
 
-Full design: [phase2-mvp-spec.md](phase2-mvp-spec.md).
-
 ```
 Odoo test -> profiler JSON -> ingestion -> model -> normalise -> analyse -> report
 ```
