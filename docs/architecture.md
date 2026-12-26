@@ -19,6 +19,7 @@ Odoo test -> profiler JSON -> ingestion -> model -> normalise -> analyse -> repo
 | `aggregate.py` | built | Group by fingerprint |
 | `summary.py` | built | JSON summary |
 | `report.py`, `cli.py` | built | HTML and JSON report, `opit analyze` |
+| `hotspots.py`, `plan.py` | built | Cost findings, plan notes |
 | `detect.py` | built | Repeated query and N+1 suspicion |
 | `compare.py` | built | Before and after comparison, `opit compare` |
 

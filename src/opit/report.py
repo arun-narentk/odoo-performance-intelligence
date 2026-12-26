@@ -15,6 +15,7 @@ from typing import Any
 from opit import __version__
 from opit.config import Config
 from opit.detect import detect
+from opit.hotspots import hotspots
 from opit.model import Run
 from opit.summary import summarize
 
@@ -40,7 +41,7 @@ th,td,article{border-color:#444}}
 
 
 def build(runs: Sequence[Run], config: Config) -> dict[str, Any]:
-    findings = [asdict(finding) for finding in detect(runs, config)]
+    findings = [asdict(f) for f in [*detect(runs, config), *hotspots(runs, config)]]
     summary = summarize(runs, config.min_repeats)
     if not config.include_source:
         for family in summary["families"]:
@@ -159,7 +160,7 @@ def to_html(report: dict[str, Any]) -> str:
         "<h1>Odoo performance report</h1>"
         f"<p>OPIT {_text(report['opit_version'])}. Findings: {len(report['findings'])}. "
         f"Queries that could not be read: {_text(report['unreadable_queries'])}.</p>"
-        f"<h2>Findings</h2>{findings or '<p>No repeated query pattern found.</p>'}"
+        f"<h2>Findings</h2>{findings or '<p>No finding.</p>'}"
         f"<h2>Most frequent queries</h2>{queries}"
         f"<h2>Runs</h2>{runs}"
         f"<h2>Limits</h2>{_list(report['limitations'])}"

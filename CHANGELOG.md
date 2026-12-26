@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Slow query and high SQL time findings, `opit validate`, `opit plan`, demo and templates.
+
 - Audit fixes: half recorded runs no longer pass, names lose paths and URL parameters,
   lower memory on long strings. See `docs/evidence/audit.md`.
 

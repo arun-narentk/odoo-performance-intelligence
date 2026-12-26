@@ -20,6 +20,8 @@ class Verdict(StrEnum):
     POSSIBLE_N_PLUS_ONE = "possible_n_plus_one"
     REPEATED_QUERY = "repeated_query"
     INSUFFICIENT_EVIDENCE = "insufficient_evidence"
+    SLOW_QUERY = "slow_query"
+    HIGH_SQL_TIME = "high_sql_time"
 
 
 class Level(StrEnum):

@@ -1,6 +1,7 @@
 """The ``opit`` command."""
 
 import argparse
+import json
 import sys
 from collections.abc import Sequence
 from dataclasses import replace
@@ -11,6 +12,7 @@ from opit.config import LOG_LEVELS, Config, load_config
 from opit.ingestion import load_profile, size_from_name
 from opit.logs import configure_logging
 from opit.model import Run, ValidationError
+from opit.plan import load_plan, to_dict
 from opit.report import build, write, write_files
 
 EXIT_OK = 0
@@ -52,7 +54,16 @@ def _parser() -> argparse.ArgumentParser:
     difference.add_argument(
         "--allow", type=int, default=0, help="extra queries per workload still accepted"
     )
-    for command in (analyze, difference):
+    check = commands.add_parser("validate", help="say whether profiler files can be analysed")
+    check.add_argument("paths", nargs="+", type=Path, help="profile files, or folders of them")
+    explain = commands.add_parser(
+        "plan",
+        help="read a saved EXPLAIN (FORMAT JSON) plan",
+        epilog="example: opit plan explain.json --out report",
+    )
+    explain.add_argument("path", type=Path, help="JSON output of EXPLAIN (FORMAT JSON)")
+    explain.add_argument("--out", type=Path, help="also write plan.json into this folder")
+    for command in (analyze, difference, check, explain):
         command.add_argument("--config", type=Path, help="TOML settings file")
         command.add_argument("--log-level", choices=LOG_LEVELS)
         command.add_argument("--debug", action="store_true", help="show the full error trace")
@@ -87,7 +98,7 @@ def _sizes(text: str | None, files: Sequence[Path]) -> list[int | None]:
 def _config(arguments: argparse.Namespace) -> Config:
     """Command line wins over the settings file, which wins over the defaults."""
     config = load_config(arguments.config) if arguments.config else Config()
-    if arguments.out:
+    if getattr(arguments, "out", None):
         config = replace(config, output_dir=arguments.out)
     if getattr(arguments, "no_source", False):
         config = replace(config, include_source=False)
@@ -167,11 +178,48 @@ def _compare(arguments: argparse.Namespace) -> int:
     return EXIT_OK
 
 
+def _validate(arguments: argparse.Namespace) -> int:
+    config = _config(arguments)
+    configure_logging(config.log_level)
+    bad = 0
+    for path in _files(arguments.paths):
+        try:
+            run = load_profile(path, config.max_input_bytes, size_from_name(path))
+        except ValidationError as error:
+            bad += 1
+            sys.stdout.write(f"cannot analyse: {error}\n")
+            continue
+        size = run.size if run.size is not None else "unknown"
+        sys.stdout.write(
+            f"ok: {path}: {len(run.queries)} queries, {run.skipped} skipped, records {size}\n"
+        )
+    return EXIT_BAD_INPUT if bad else EXIT_OK
+
+
+def _plan(arguments: argparse.Namespace) -> int:
+    config = _config(arguments)
+    configure_logging(config.log_level)
+    report = load_plan(arguments.path, config.max_input_bytes)
+    real = "real run figures" if report.analyzed else "estimates only"
+    lines = [f"{report.nodes} plan node(s), {real}, {len(report.notes)} note(s)"]
+    for note in report.notes:
+        lines.append(f"  {note.rule}: {note.node} {note.relation}".rstrip())
+        lines.append(f"    {note.observed}. {note.investigate}")
+    if not report.analyzed:
+        lines.append("Without ANALYZE, row counts and sorts cannot be checked.")
+    if arguments.out:
+        target = arguments.out / "plan.json"
+        write_files({target: json.dumps(to_dict(report), indent=2, sort_keys=True) + "\n"})
+        lines.append(f"Report: {target}")
+    sys.stdout.write("\n".join(lines) + "\n")
+    return EXIT_OK
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     arguments = _parser().parse_args(argv)
     try:
-        command = _compare if arguments.command == "compare" else _analyze
-        return command(arguments)
+        handlers = {"analyze": _analyze, "compare": _compare, "validate": _validate, "plan": _plan}
+        return handlers[arguments.command](arguments)
     except (ValidationError, OSError) as error:
         if arguments.debug:
             raise

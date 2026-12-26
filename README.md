@@ -1,6 +1,6 @@
 # Odoo Performance Intelligence Toolkit (OPIT)
 
-**Early development.** It points out likely N+1 patterns, with reasons. Commands: `opit analyze` and `opit compare`.
+**Early development.** It points out likely N+1 patterns, with reasons. Commands: `analyze`, `compare`, `validate`, `plan`.
 
 Goal: an offline tool that reads Odoo 20 profiler output, finds N+1 queries with proof,
 and fails a test run when queries grow.
@@ -39,9 +39,12 @@ Writes `compare.md` and `compare.json`. With `--fail-on-regression`: exit 1 for 
 new N+1 suspicion, 2 if a workload is missing or half recorded, or nothing matches. Time is reported
 and never fails the run. Record both sides with the same data and record counts.
 
+Also: `opit validate FILE...` and `opit plan plan.json` ([plan notes](docs/plans.md)).
+Try the [demo](docs/demo.md). Testers: [feedback form](docs/tester-feedback.md).
+
 ## Not built yet
 
-A ready CI workflow file, PostgreSQL plan analysis, a public release.
+Linking plans to findings, plan comparison, a public release.
 
 ## Documents
 

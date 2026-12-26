@@ -23,6 +23,10 @@ class Config:
     min_repeats: int = 5
     high_time_share: float = 0.3
     medium_time_share: float = 0.1
+    # one call at least this long is reported as slow
+    slow_query_seconds: float = 0.1
+    # a query shape needs this much SQL time before its share is reported
+    min_hot_seconds: float = 0.01
 
     def __post_init__(self) -> None:
         if self.log_level not in LOG_LEVELS:
@@ -37,6 +41,10 @@ class Config:
             value = getattr(self, name)
             if type(value) not in (int, float) or not 0 < value <= 1:
                 raise ValidationError(f"{name}: expected a number above 0, up to 1")
+        for name in ("slow_query_seconds", "min_hot_seconds"):
+            value = getattr(self, name)
+            if type(value) not in (int, float) or not value > 0:
+                raise ValidationError(f"{name}: expected a number above 0")
         if self.medium_time_share > self.high_time_share:
             raise ValidationError("medium_time_share: cannot be above high_time_share")
 

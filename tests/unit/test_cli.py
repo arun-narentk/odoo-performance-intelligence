@@ -27,7 +27,9 @@ def test_analyze_a_real_profile(tmp_path, profiles, capsys):
     code, out = analyze(tmp_path, str(profiles))
     assert code == 0
     report = json.loads((out / "report.json").read_text())
-    assert [f["verdict"] for f in report["findings"]] == ["possible_n_plus_one"]
+    assert [f["verdict"] for f in report["findings"] if "n_plus" in f["verdict"]] == [
+        "possible_n_plus_one"
+    ]
     page = (out / "report.html").read_text()
     assert "possible_n_plus_one" in page and "<script" not in page
     assert "value 0" not in page + json.dumps(report)  # values from the fixture
@@ -57,7 +59,7 @@ def test_sizes_and_settings(tmp_path, capsys):
     settings.write_text("min_repeats = 50\n")
     code, out = analyze(tmp_path, str(FIXTURE), "--sizes", "10", "--config", str(settings))
     assert code == 0
-    assert "No repeated query pattern" in (out / "report.html").read_text()
+    assert "No finding." in (out / "report.html").read_text()
     code, _ = analyze(tmp_path, str(FIXTURE), "--no-source", "--log-level", "ERROR")
     assert code == 0
     assert "growth cannot be checked" in capsys.readouterr().out

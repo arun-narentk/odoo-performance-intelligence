@@ -21,6 +21,11 @@ with records by 0.5 or more per record (`min_growth`). Both limits are starting 
 "Values differ" means 90% or more are distinct. Severity is separate: the group's share of the
 operation's SQL time at the largest size (30% high, 10% medium). Without times it is low.
 
+## Cost findings
+`slow_query`: one call took 100 ms or more (`slow_query_seconds`). `high_sql_time`: one query
+shape took 30% or more of an operation's SQL time and at least 10 ms (`min_hot_seconds`). Both
+have low confidence and never affect `compare`.
+
 ## False positives
 - A loop that must ask once per record (for example a different rule for each record).
 - Generated code or a shared helper that makes many callers look like one line.
